@@ -1,0 +1,168 @@
+/* ============================================================
+   玄机阁 · 全局样式 & Design Tokens
+   国风东方美学 · 沉浸式命理咨询体验
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ShadcnUI CSS Variables (国风色板)
+   ============================================================ */
+@layer base {
+  :root {
+    /* 宣纸底色 */
+    --background: 40 25% 97%;       /* ink-50: #f7f5f0 */
+    --foreground: 36 15% 18%;       /* ink-950: #1f1a13 */
+
+    /* 卡片 */
+    --card: 36 30% 99%;             /* 近白 */
+    --card-foreground: 36 15% 18%;
+
+    /* 弹出层 */
+    --popover: 36 30% 99%;
+    --popover-foreground: 36 15% 18%;
+
+    /* 主色 — 朱砂红 */
+    --primary: 6 78% 48%;           /* vermilion-600 */
+    --primary-foreground: 0 0% 100%;
+
+    /* 辅助色 — 墨色 */
+    --secondary: 36 10% 90%;        /* ink-100 */
+    --secondary-foreground: 36 15% 18%;
+
+    /* 弱化色 */
+    --muted: 36 10% 90%;
+    --muted-foreground: 36 8% 45%;
+
+    /* 强调色 — 琉璃金 */
+    --accent: 43 55% 47%;           /* gold-500 */
+    --accent-foreground: 0 0% 100%;
+
+    /* 危险色 */
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* 边框 & 输入 */
+    --border: 36 12% 80%;
+    --input: 36 12% 80%;
+    --ring: 6 78% 48%;
+
+    /* 圆角 */
+    --radius: 0.5rem;
+
+    /* 五行色 */
+    --wuxing-wood: 139 42% 37%;
+    --wuxing-fire: 0 65% 48%;
+    --wuxing-earth: 43 57% 47%;
+    --wuxing-metal: 0 0% 72%;
+    --wuxing-water: 212 53% 34%;
+  }
+
+  /* 暗色模式 — 古卷夜间 */
+  .dark {
+    --background: 30 15% 8%;        /* 浓墨底色 */
+    --foreground: 40 20% 90%;
+
+    --card: 30 12% 12%;
+    --card-foreground: 40 20% 90%;
+
+    --popover: 30 12% 12%;
+    --popover-foreground: 40 20% 90%;
+
+    --primary: 6 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 10% 20%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 30 10% 20%;
+    --muted-foreground: 36 10% 55%;
+
+    --accent: 43 55% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 12% 25%;
+    --input: 30 12% 25%;
+    --ring: 6 70% 55%;
+  }
+}
+
+/* ============================================================
+   全局基础样式
+   ============================================================ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 选择色 */
+  ::selection {
+    @apply bg-vermilion-100 text-vermilion-900;
+  }
+}
+
+/* ============================================================
+   工具类 — 国风组件
+   ============================================================ */
+@layer components {
+  /* 中式卡片 — 宣纸质感 */
+  .card-chinese {
+    @apply bg-card border border-border/60 rounded-lg shadow-palace;
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(201, 154, 42, 0.04) 0%, transparent 60%);
+  }
+
+  /* 中式标题 — 书法风格 */
+  .heading-chinese {
+    @apply font-display text-ink-900 tracking-wider;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  /* 分隔线 — 云纹 */
+  .divider-chinese {
+    @apply relative h-px bg-border/50 my-6;
+  }
+  .divider-chinese::after {
+    content: "◆";
+    @apply absolute left-1/2 -translate-x-1/2 -top-[0.6em] text-gold-500/40 text-xs;
+  }
+
+  /* 免责声明条 */
+  .disclaimer-bar {
+    @apply text-xs text-muted-foreground/70 text-center py-2 px-4 border-t border-border/40;
+    @apply bg-gradient-to-r from-transparent via-ink-50 to-transparent;
+  }
+
+  /* 干支标记 */
+  .ganzhi-tag {
+    @apply inline-flex items-center justify-center font-mono font-bold;
+    @apply rounded-full border px-2.5 py-0.5 text-sm tracking-wide;
+  }
+  .ganzhi-tag.wood { @apply text-[rgb(var(--wuxing-wood))] border-[rgb(var(--wuxing-wood))]/30 bg-[rgb(var(--wuxing-wood))]/5; }
+  .ganzhi-tag.fire { @apply text-[rgb(var(--wuxing-fire))] border-[rgb(var(--wuxing-fire))]/30 bg-[rgb(var(--wuxing-fire))]/5; }
+  .ganzhi-tag.earth { @apply text-[rgb(var(--wuxing-earth))] border-[rgb(var(--wuxing-earth))]/30 bg-[rgb(var(--wuxing-earth))]/5; }
+  .ganzhi-tag.metal { @apply text-[rgb(var(--wuxing-metal))] border-[rgb(var(--wuxing-metal))]/30 bg-[rgb(var(--wuxing-metal))]/5; }
+  .ganzhi-tag.water { @apply text-[rgb(var(--wuxing-water))] border-[rgb(var(--wuxing-water))]/30 bg-[rgb(var(--wuxing-water))]/5; }
+
+  /* 十神标记 */
+  .shishen-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+  .shishen-badge.bijie { @apply bg-green-100 text-green-800; }
+  .shishen-badge.shishang { @apply bg-red-100 text-red-800; }
+  .shishen-badge.caixing { @apply bg-yellow-100 text-yellow-800; }
+  .shishen-badge.guansha { @apply bg-blue-100 text-blue-800; }
+  .shishen-badge.yinxing { @apply bg-purple-100 text-purple-800; }
+}
