@@ -4,7 +4,8 @@ import { chatStream } from "@/lib/agent/chat-engine";
 import { createSession, getMessages, addMessage } from "@/lib/agent/memory";
 import type { ChatRequest } from "@/types/chat";
 
-export const runtime = "edge"; // Edge runtime for streaming
+// Node.js runtime — 与 chart API 共享内存 Session Store
+// 生产环境应替换为 Redis/DB 以支持多实例部署
 
 export async function POST(request: Request) {
   try {

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { cn } from "@/lib/utils/cn";
 
 interface AvatarZoneProps {
@@ -27,25 +26,15 @@ export function AvatarZone({ status = "idle", quote }: AvatarZoneProps) {
           )}
         />
 
-        {/* 头像圆形容器 */}
-        <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-gold-400/40 shadow-lg">
-          {/* 占位图 — 用户替换 */}
-          <div className="w-full h-full bg-gradient-to-b from-ink-100 to-ink-200 flex items-center justify-center">
-            <span className="text-4xl select-none">🎋</span>
-          </div>
-
-          {/* 实际图片(预留) */}
-          <Image
-            src="/assets/master_avatar.png"
-            alt="玄机先生"
-            fill
-            className="object-cover"
-            priority
-            onError={(e) => {
-              // 图片加载失败时隐藏, 显示占位符
-              (e.target as HTMLImageElement).style.display = "none";
-            }}
-          />
+        {/* 头像圆形容器 — SVG 占位，替换为 /assets/master_avatar.png 即可 */}
+        <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-gold-400/40 shadow-lg bg-gradient-to-b from-ink-50 to-ink-200">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <circle cx="50" cy="38" r="18" fill="#d4c5a9" />
+            <ellipse cx="50" cy="70" rx="28" ry="22" fill="#c4b593" />
+            <circle cx="43" cy="34" r="3" fill="#3a3227" />
+            <circle cx="57" cy="34" r="3" fill="#3a3227" />
+            <path d="M44 44 Q50 50 56 44" stroke="#3a3227" strokeWidth="2" fill="none" strokeLinecap="round" />
+          </svg>
         </div>
 
         {/* 状态指示器 */}
